@@ -617,18 +617,34 @@ async function init() {
   try {
     await openDB();
     machines = await dbGetAll("machines");
+    if (!machines.length && INITIAL_MACHINES.length) {
+      for (const m of INITIAL_MACHINES) {
+        try { await dbPut("machines", m); } catch {}
+      }
+      machines = await dbGetAll("machines");
+    }
     if (!EMBEDDED_CONFIG) {
       const saved = await dbGet("settings", "soundConfig");
       if (saved && saved.value) soundConfig = saved.value;
     }
   } catch (e) {
     console.error(e);
+    if (INITIAL_MACHINES.length) machines = INITIAL_MACHINES.slice();
     $("status").textContent = "保存機能が使えない環境です（一時表示のみ）";
   }
   renderMachines();
   if (typeof renderAdminAudioUI === "function") { renderAdminAudioUI(); initAdminEvents(); }
 }
 init();
-</script>
+反映と確認
+index.html の async function init() 〜 init(); の部分を上の形に差し替えてコミットする。
 
-</body></html>
+[https://github.com/te0203rra-ui/pachinko-roulette/actions](https://github.com/te0203rra-ui/pachinko-roulette/actions) が緑のチェックになるのを待つ。
+
+シークレットタブで [https://te0203rra-ui.github.io/pachinko-roulette/](https://te0203rra-ui.github.io/pachinko-roulette/) を開き、登録操作なしで台カウントやルーレットに画像が出るか確認する。
+
+※もし台が複数あるなら、INITIAL_MACHINES の配列に { id: "preset-2", image: "./...", bands: ["299-398"], band: "299-398" } のように足していけばOK。
+
+複数台ある場合の bands 設定やファイル名整理もまとめておこうか？
+
+はい
