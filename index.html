@@ -613,10 +613,6 @@ $("startBtn").addEventListener("click", () => {
 
 
 
-const INITIAL_MACHINES = [
-  { id: "preset-1", image: "./Image(1).webp", bands: ["dekaheso"], band: "dekaheso" }
-];
-
 async function init() {
   try {
     await openDB();
@@ -633,4 +629,6 @@ async function init() {
   if (typeof renderAdminAudioUI === "function") { renderAdminAudioUI(); initAdminEvents(); }
 }
 init();
+</script>
 
+</body></html>
