@@ -621,21 +621,12 @@ async function init() {
   try {
     await openDB();
     machines = await dbGetAll("machines");
-    const presets = (typeof INITIAL_MACHINES !== "undefined" && Array.isArray(INITIAL_MACHINES)) ? INITIAL_MACHINES : [];
-    if (!machines.length && presets.length) {
-      for (const m of presets) {
-        try { await dbPut("machines", m); } catch {}
-      }
-      machines = await dbGetAll("machines");
-    }
     if (!EMBEDDED_CONFIG) {
       const saved = await dbGet("settings", "soundConfig");
       if (saved && saved.value) soundConfig = saved.value;
     }
   } catch (e) {
     console.error(e);
-    const presets = (typeof INITIAL_MACHINES !== "undefined" && Array.isArray(INITIAL_MACHINES)) ? INITIAL_MACHINES : [];
-    if (presets.length) machines = presets.slice();
     $("status").textContent = "保存機能が使えない環境です（一時表示のみ）";
   }
   renderMachines();
