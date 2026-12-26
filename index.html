@@ -612,7 +612,13 @@ $("startBtn").addEventListener("click", () => {
 });
 
 
-
+const INITIAL_MACHINES = [
+  { id: "preset-1", image: "./machine1.webp", bands: ["dekaheso"], band: "dekaheso" },
+  { id: "preset-2", image: "./machine2.webp", bands: ["99-198"], band: "99-198" },
+  { id: "preset-3", image: "./machine3.webp", bands: ["199-298"], band: "199-298" },
+  { id: "preset-4", image: "./machine4.webp", bands: ["299-398"], band: "299-398" },
+  { id: "preset-5", image: "./machine5.webp", bands: ["399-498"], band: "399-498" }
+];
 async function init() {
   try {
     await openDB();
