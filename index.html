@@ -612,14 +612,7 @@ $("startBtn").addEventListener("click", () => {
 });
 
 
-JavaScript
-const INITIAL_MACHINES = [
-  { id: "preset-1", image: "./machine1.webp", bands: ["dekaheso"], band: "dekaheso" },
-  { id: "preset-2", image: "./machine2.webp", bands: ["99-198"], band: "99-198" },
-  { id: "preset-3", image: "./machine3.webp", bands: ["199-298"], band: "199-298" },
-  { id: "preset-4", image: "./machine4.webp", bands: ["299-398"], band: "299-398" },
-  { id: "preset-5", image: "./machine5.webp", bands: ["399-498"], band: "399-498" }
-];
+
 async function init() {
   try {
     await openDB();
@@ -632,19 +625,10 @@ async function init() {
     console.error(e);
     $("status").textContent = "保存機能が使えない環境です（一時表示のみ）";
   }
-  try {
-    if (Array.isArray(INITIAL_MACHINES) && INITIAL_MACHINES.length) {
-      const existingIds = new Set((machines || []).map(m => m && m.id));
-      for (const preset of INITIAL_MACHINES) {
-        if (preset && preset.image && !existingIds.has(preset.id)) {
-          machines.push(preset);
-        }
-      }
-    }
-  } catch (e) {
-    console.error(e);
-  }
   renderMachines();
   if (typeof renderAdminAudioUI === "function") { renderAdminAudioUI(); initAdminEvents(); }
 }
 init();
+</script>
+
+</body></html>
