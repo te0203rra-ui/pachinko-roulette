@@ -253,7 +253,7 @@ input[type=file]{max-width:100%;color:#ddd;font-size:13px}
 
     <div class="inline-bands">
       <div class="bands" id="bands">
-        <button type="button" class="band on" data-band="dekaheso">デカへそ系</button>
+        <button type="button" class="band" data-band="dekaheso">デカへそ系</button>
         <button type="button" class="band" data-band="99-198">99～198</button>
         <button type="button" class="band" data-band="199-298">199～298</button>
         <button type="button" class="band" data-band="299-398">299～398</button>
@@ -341,7 +341,7 @@ function formatBandsLabel(m){
 const PAGE_SIZE = 9;
 const $ = id => document.getElementById(id);
 
-let db = null, machines = [], pendingFiles = [], selectedBands = new Set(BANDS);
+let db = null, machines = [], pendingFiles = [], selectedBands = new Set();
 let activeSavedBand = null, activeMachineId = null, selectMode = false, selectedIds = new Set(), currentPage = 1;
 let spinning = false, spinTimer = null, currentSpinAudio = null;
 let soundConfig = EMBEDDED_CONFIG
@@ -614,6 +614,9 @@ $("startBtn").addEventListener("click", () => {
 
 
 async function init() {
+  // 起動時は確率帯をすべて未選択にする
+  selectedBands.clear();
+  document.querySelectorAll("#bands .band").forEach(button => button.classList.remove("on"));
   try {
     await openDB();
     machines = await dbGetAll("machines");
